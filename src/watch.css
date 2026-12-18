@@ -1,0 +1,661 @@
+#result {
+  max-height: 96%;
+  overflow: auto;
+}
+#result .link {
+  font-size: 0.91rem;
+  color: #c4d0e4;
+  margin: 11px 12px 0;
+}
+.roundActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.reportOptions,
+.replayBar,
+.reportOptions label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.reportOptions select {
+  width: 210px;
+}
+.reportOptions input {
+  height: 18px;
+  width: 18px;
+  accent-color: var(--acid);
+}
+.shotPicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+#shotPicker {
+  width: min(100%, 295px);
+}
+#replayEvent {
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+.replaying {
+  width: min(92vw, calc(160vh - 434px), 1450px);
+  min-width: min(92vw, 545px);
+  padding: 18px;
+}
+.replaying .paneltop {
+  margin-bottom: 10px;
+}
+.replaying #modActions {
+  margin-top: 8px;
+}
+#reviewBoard {
+  width: 100%;
+  border-radius: 8px;
+}
+.replayBar {
+  margin-top: 14px;
+}
+.replayBar input {
+  flex: 1;
+  padding: 0;
+  accent-color: var(--acid);
+}
+#slow {
+  width: 90px;
+}
+.settings .preview {
+  max-width: min(100%, 38vh);
+  align-self: center;
+}
+.scoreLine small b {
+  width: 7px;
+}
+body.match .shell {
+  width: min(96vw, calc((100vh - 278px) * 1.8 + clamp(307px, 24vw, 400px)), 2060px);
+  min-width: min(96vw, 1000px);
+}
+body.match header {
+  height: 74px;
+  margin-bottom: 0;
+}
+body.match footer {
+  min-height: 44px;
+}
+#watch {
+  grid-template-columns: minmax(0, 1fr) clamp(280px, 22vw, 365px);
+  gap: 16px;
+}
+.arena {
+  padding: 0 13px 12px;
+  align-self: start;
+}
+.hud {
+  padding: 0 4px;
+  height: 58px;
+  flex-wrap: wrap;
+}
+.hud > div {
+  gap: 18px;
+}
+.hud h2 {
+  font-size: 1.12rem;
+}
+#live {
+  font-size: 0.88rem;
+  color: var(--acid);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#live:before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 8px;
+  background: currentColor;
+  box-shadow: 0 0 9px #b1f26a66;
+}
+#alive {
+  font-size: 0.92rem;
+  color: #bfcbdc;
+}
+#time {
+  font:
+    600 22px Bahnschrift,
+    Consolas,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  min-width: 55px;
+  text-align: right;
+}
+#field {
+  position: relative;
+  overflow: hidden;
+  background: #eef0e8;
+  border-radius: 10px;
+}
+#board {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.8;
+}
+#curtain {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #09112452;
+  backdrop-filter: blur(2px);
+}
+#result {
+  background: #121925f5;
+  border-radius: 18px;
+  padding: 22px 52px;
+  text-align: center;
+  box-shadow: 0 10px 50px #080e1940;
+  max-width: 94%;
+  min-width: 32%;
+  border: 1px solid #ffffff1c;
+}
+#result h2 {
+  font-weight: 800;
+  font-size: clamp(23px, 2.1vw, 38px);
+  justify-content: center;
+  margin: 5px 0 10px;
+  word-break: break-word;
+}
+#result p {
+  font-size: 0.95rem;
+  color: #d0d8e5;
+}
+#result button {
+  margin: 15px 4px 0;
+}
+#result canvas {
+  width: 65px;
+  height: 65px;
+  margin: auto;
+}
+.controls {
+  padding: 12px 1px 0;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#pause {
+  min-width: 95px;
+}
+#rates {
+  border-radius: 9px;
+  background: #0d141e;
+  padding: 3px;
+  gap: 2px;
+}
+#rates button {
+  background: none;
+  border: none;
+  font:
+    600 0.92rem 'Segoe UI',
+    sans-serif;
+  color: #9fadc1;
+  padding: 0 12px;
+  height: 33px;
+  border-radius: 7px;
+}
+#rates button.active {
+  background: #333f50;
+  color: #fff;
+}
+#scoreFile {
+  margin-left: auto;
+}
+aside {
+  display: grid;
+  grid-template-rows: 60% minmax(0, 1fr);
+  gap: 15px;
+  min-height: 0;
+  height: 0;
+}
+aside .panel {
+  padding: 18px;
+}
+aside h2 {
+  font-size: 1.1rem;
+}
+aside .paneltop {
+  margin-bottom: 10px;
+  min-height: 24px;
+}
+aside h2 i {
+  color: var(--acid);
+}
+.scoreLine {
+  display: grid;
+  grid-template-columns: 33px minmax(0, 1fr) 38px 38px;
+  gap: 3px;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  min-height: 51px;
+  font-size: 0.93rem;
+}
+.scoreLine > span:not(:nth-child(2)) {
+  text-align: center;
+  font:
+    600 17px 'Segoe UI',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.scoreLine > span:first-child {
+  font-size: 14px;
+  color: var(--muted);
+}
+.scoreLine > span:nth-child(2) {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  min-width: 0;
+}
+.scoreLine > span:nth-child(3) {
+  color: var(--acid);
+}
+.scoreLine > span:nth-child(2) > div {
+  min-width: 0;
+}
+.scoreLine canvas {
+  height: 35px;
+  width: 35px;
+}
+.scoreLine small {
+  display: block;
+  height: 4px;
+  margin-top: 5px;
+}
+.scoreLine small b {
+  display: inline-block;
+  width: 10px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--t);
+  vertical-align: top;
+  margin-right: 2px;
+}
+.scoreLine .out {
+  opacity: 0.38;
+}
+.scoreLine.cap {
+  min-height: 30px;
+  padding: 0 0 7px;
+}
+.scoreLine.cap span {
+  font:
+    400 0.81rem 'Microsoft YaHei UI',
+    sans-serif;
+  color: var(--muted);
+}
+#ranks .scoreLine:last-child {
+  border: 0;
+}
+#log {
+  margin-top: 10px;
+}
+.event {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 5px 0;
+  color: #c2cddd;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  word-break: break-word;
+}
+.event time {
+  font:
+    13px Consolas,
+    monospace;
+  color: #8492a6;
+  white-space: nowrap;
+}
+@media (min-width: 1650px) {
+  :root {
+    font-size: 16px;
+  }
+  .scoreLine {
+    min-height: 72px;
+  }
+  .scoreLine canvas {
+    width: 44px;
+    height: 44px;
+  }
+}
+@media (max-width: 1250px) {
+  :root {
+    font-size: 14px;
+  }
+  .shell {
+    width: 96vw;
+  }
+  .panel {
+    padding: 16px;
+  }
+  .arena {
+    padding: 0 10px 10px;
+  }
+  .settings .preview {
+    max-height: 185px;
+    align-self: center;
+  }
+  .lineup .pick {
+    height: 74px;
+  }
+  .step1 p {
+    margin-left: 0;
+  }
+  #setup {
+    height: clamp(609px, 78vh, 780px);
+  }
+  .controls {
+    gap: 6px;
+  }
+  .controls button {
+    padding: 0 10px;
+  }
+  #rates button {
+    padding: 0 9px;
+  }
+  .nameWrap input {
+    font-size: 1.3rem;
+  }
+}
+@media (max-height: 760px) and (min-width: 1061px) {
+  header {
+    height: 67px;
+    margin-bottom: 3px;
+  }
+  .paneltop {
+    margin-bottom: 10px;
+  }
+  .panel {
+    padding: 15px;
+  }
+  .arena {
+    padding: 0 10px 10px;
+  }
+  #setup {
+    height: clamp(555px, 81vh, 610px);
+  }
+  .settings .preview {
+    max-width: 245px;
+    align-self: center;
+    margin-bottom: 4px;
+  }
+  .identity {
+    margin-bottom: 12px;
+  }
+  #avatar {
+    width: 53px;
+    height: 53px;
+  }
+  .line {
+    margin: 13px 0;
+  }
+  .fair {
+    margin-top: 6px;
+    padding-top: 10px;
+  }
+  .row {
+    min-height: 39px;
+  }
+  #play {
+    margin-top: 10px;
+  }
+  .step1 p {
+    font-size: 12px;
+    margin-left: 0;
+  }
+  footer {
+    min-height: 38px;
+  }
+  body.match header {
+    height: 58px;
+  }
+  .brand svg {
+    width: 38px;
+  }
+  .hud {
+    height: 46px;
+  }
+  body.match .shell {
+    width: min(96vw, calc((100vh - 210px) * 1.8 + 300px));
+  }
+  .scoreLine {
+    padding: 5px 0;
+  }
+  .scoreLine canvas {
+    height: 31px;
+    width: 31px;
+  }
+  body.match footer {
+    min-height: 35px;
+  }
+}
+@media (max-width: 1060px) {
+  #setup {
+    grid-template-columns: minmax(230px, 32fr) minmax(410px, 68fr);
+    height: auto;
+  }
+  .editor,
+  .roster {
+    height: 600px;
+  }
+  .settings {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 25px;
+  }
+  .settings .paneltop {
+    grid-column: 1/-1;
+    margin-bottom: 0;
+  }
+  .preview {
+    grid-row: 2/6;
+    max-width: 310px;
+    justify-self: center;
+    margin: 0;
+  }
+  .fair {
+    border: none;
+    padding: 0;
+    margin: 0;
+  }
+  .settings .row {
+    min-height: 37px;
+  }
+  .settings #play {
+    margin: 5px 0;
+    align-self: center;
+  }
+  .controls #scoreFile {
+    display: none;
+  }
+  #watch {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  aside {
+    height: auto !important;
+    grid-template-columns: 1.15fr 1fr;
+    grid-template-rows: 325px;
+  }
+  .controls {
+    justify-content: center;
+  }
+  body.match .shell {
+    width: 96vw;
+  }
+}
+@media (max-width: 740px) {
+  .shell {
+    width: 94vw;
+  }
+  header,
+  body.match header {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 9px;
+    padding: 16px 0;
+    margin: 0;
+  }
+  .brand svg {
+    width: 34px;
+    height: 34px;
+  }
+  h1 {
+    font-size: 1.43rem;
+  }
+  nav {
+    justify-content: flex-start;
+    width: 100%;
+    gap: 2px;
+  }
+  nav button {
+    font-size: 12px;
+    padding: 0 8px;
+    height: 32px;
+  }
+  #setup {
+    display: flex;
+    flex-direction: column;
+  }
+  .roster {
+    height: auto;
+    max-height: 325px;
+  }
+  .roster .paneltop {
+    margin-bottom: 10px;
+  }
+  #roster {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    max-height: 160px;
+  }
+  .lineup {
+    padding-right: 2px;
+  }
+  .lineup .pick {
+    padding: 4px;
+    gap: 3px;
+    height: 63px;
+  }
+  .lineup strong {
+    font-size: 0.9rem;
+  }
+  .lineup .pick canvas {
+    width: 31px;
+  }
+  .lineup small {
+    font-size: 10px;
+  }
+  .lineup .remove {
+    width: 18px;
+  }
+  .rosterFoot {
+    padding-top: 8px;
+  }
+  .editor {
+    height: 600px;
+  }
+  .identity {
+    gap: 10px;
+  }
+  .step1 p {
+    font-size: 11px;
+  }
+  .step1 #copy {
+    font-size: 0.85rem;
+    padding: 0 9px;
+  }
+  .settings {
+    display: flex;
+  }
+  .settings .preview {
+    width: 100%;
+    max-height: none;
+    align-self: center;
+  }
+  .settings .paneltop {
+    margin-bottom: 8px;
+  }
+  .settings #play {
+    width: 100%;
+  }
+  .fair {
+    margin-top: 10px;
+  }
+  .nameWrap input {
+    max-width: 160px;
+  }
+  h3 {
+    font-size: 14px;
+  }
+  .hud > div {
+    gap: 8px;
+  }
+  .hud h2,
+  #alive {
+    font-size: 12px;
+  }
+  #time {
+    font-size: 16px;
+    min-width: 45px;
+  }
+  .hud {
+    height: 46px;
+  }
+  #rates button {
+    padding: 0 5px;
+  }
+  #replay {
+    font-size: 12px;
+    padding: 0 5px;
+  }
+  .controls {
+    gap: 4px;
+    justify-content: space-between;
+  }
+  #pause {
+    min-width: 60px;
+  }
+  .arena {
+    padding: 0 6px 7px;
+  }
+  aside {
+    grid-template-columns: 1fr;
+    grid-template-rows: 320px 235px;
+  }
+  #result {
+    padding: 12px;
+  }
+  #result canvas {
+    display: none;
+  }
+  #result h2 {
+    font-size: 18px;
+  }
+  #result p {
+    font-size: 12px;
+  }
+  .controls button {
+    font-size: 12px;
+  }
+  footer {
+    padding: 15px 0;
+    gap: 8px;
+  }
+}

@@ -1,0 +1,888 @@
+:root {
+  --acid: #c1f669;
+}
+button svg {
+  pointer-events: none;
+}
+button.link:disabled {
+  opacity: 0.5;
+}
+#sessionBar,
+#homeNav,
+.heroActions,
+.libraryHead,
+.libraryHead > div,
+#storageType,
+.slotTop,
+.slotBottom,
+.mapBottom,
+.pickerTabs,
+.limitField,
+.limitCheck,
+.fieldUnit,
+#mapHint {
+  display: flex;
+  align-items: center;
+}
+#sessionBar {
+  gap: 11px;
+  min-width: 0;
+}
+#sessionBar button {
+  font-size: 0.87rem;
+}
+#slotName {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 15vw;
+}
+#saveLabel {
+  color: #a8b6c7;
+  font-size: 0.8rem;
+}
+#saveLabel:before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--acid);
+}
+#saveLabel.bad,
+#saved.bad {
+  color: #ff927f;
+}
+#saveLabel.bad:before {
+  background: #ff927f;
+}
+#saved {
+  cursor: pointer;
+}
+#homeBtn {
+  height: 35px;
+}
+#home {
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+.at-home .shell {
+  max-width: 1376px;
+  width: min(91vw, 1376px);
+}
+.at-home header {
+  margin: 0;
+  height: clamp(72px, 11vh, 110px);
+}
+.banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 76% 76%, #33564966, transparent 59%),
+    linear-gradient(112deg, #1c2636, #1a2b30);
+  border-radius: 22px;
+  border: 1px solid #344454;
+  min-height: clamp(224px, 32vh, 350px);
+  display: flex;
+  align-items: center;
+}
+.bannerCopy {
+  padding: clamp(24px, 3vw, 48px);
+  max-width: 58%;
+  min-width: 0;
+}
+#garage {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 54%;
+  height: auto;
+  z-index: -1;
+  mask-image: linear-gradient(90deg, transparent, #000 22%, #000 86%, transparent);
+}
+.kicker {
+  color: var(--acid);
+  font:
+    600 0.86rem Bahnschrift,
+    Consolas,
+    'Microsoft YaHei UI',
+    sans-serif;
+  letter-spacing: 2.4px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.kicker:before {
+  content: '';
+  display: inline-block;
+  height: 12px;
+  width: 22px;
+  transform: skewX(-26deg);
+  background: repeating-linear-gradient(90deg, var(--acid) 0 5px, transparent 5px 8px);
+}
+#heroTitle {
+  display: block;
+  margin: 13px 0 8px;
+  font-size: clamp(28px, 3.15vw, 48px);
+  letter-spacing: -1px;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#heroSubtitle {
+  font-size: 1rem;
+  color: #bfccda;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.heroActions {
+  gap: 11px;
+  margin-top: clamp(19px, 3vh, 31px);
+}
+.heroActions button {
+  height: 45px;
+  font-size: 1rem;
+  padding: 0 22px;
+}
+.libraryHead,
+.mapBottom,
+.slotBottom {
+  justify-content: space-between;
+}
+.libraryHead {
+  margin: clamp(21px, 3.8vh, 44px) 0 17px;
+}
+.libraryHead > div {
+  gap: 12px;
+}
+.libraryHead h2 {
+  font-size: 1.34rem;
+}
+#capacity {
+  font:
+    600 0.89rem Consolas,
+    monospace;
+  color: #c9d4e0;
+  border-radius: 7px;
+  background: #242d3a;
+  padding: 5px 9px;
+}
+#storageType {
+  gap: 7px;
+  font-size: 0.87rem;
+  color: var(--muted);
+}
+#saves {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(12px, 1.25vw, 20px);
+}
+.emptySave,
+.saveCard {
+  border-radius: 16px;
+  border: 1px solid #344053;
+  height: clamp(134px, 18.8vh, 195px);
+  position: relative;
+  min-width: 0;
+}
+.emptySave {
+  border-style: dashed;
+  background: #151b25a6;
+  flex-direction: column;
+  color: #738195;
+  gap: 9px;
+}
+.emptySave small {
+  font-size: 0.88rem;
+  color: #8591a4;
+}
+.emptySave:hover:not(:disabled) {
+  background: #1b2633;
+  color: var(--acid);
+  border-color: #95b570;
+}
+.emptySave > span,
+.slotTop b {
+  font:
+    600 1rem Bahnschrift,
+    Consolas,
+    sans-serif;
+}
+.emptySave > span {
+  position: absolute;
+  top: 17px;
+  left: 18px;
+  color: #596679;
+}
+.saveCard {
+  border-color: #354052;
+  background: var(--card);
+}
+.saveCard.recent {
+  border-color: #769553;
+  background: linear-gradient(135deg, #222f31, #1a252d);
+}
+.saveCard:hover {
+  border-color: #98b473;
+}
+.openSave {
+  background: none !important;
+  border: 0;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  font-weight: 500;
+  padding: 14px 16px;
+  gap: 0;
+  text-align: left;
+  min-width: 0;
+}
+.slotTop {
+  gap: 8px;
+  margin: 0 28px auto 0;
+}
+.slotTop b {
+  color: #b6c1cf;
+}
+.slotTop span {
+  font-size: 0.77rem;
+  color: #b8ddfc;
+  background: #31476080;
+  padding: 3px 6px;
+  border-radius: 5px;
+}
+.slotTop span.edit,
+.slotTop span.fix {
+  color: #ffcf86;
+  background: #81602942;
+}
+.slotTop span.over {
+  color: #c1f669;
+  background: #5a742940;
+}
+.openSave strong,
+.saveMini {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.openSave strong {
+  font-size: 1.16rem;
+  margin: 7px 0 3px;
+}
+.saveMini {
+  font-size: 0.82rem;
+  color: #a4b2c4;
+}
+.progress {
+  background: #394655;
+  margin: 12px 0 6px;
+  border-radius: 5px;
+  height: 4px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.progress i {
+  display: block;
+  height: 100%;
+  background: var(--acid);
+}
+.slotBottom {
+  font-size: 0.8rem;
+  color: #c1cede;
+  gap: 6px;
+}
+.slotBottom time {
+  font-size: 0.74rem;
+  color: #96a3b8;
+}
+.manage {
+  position: absolute;
+  right: 7px;
+  top: 8px;
+  background: transparent;
+  padding: 0 7px;
+  height: 32px;
+  border: 0;
+}
+.manage svg {
+  stroke-width: 3.5;
+}
+.saveActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px;
+}
+.saveActions button:last-child {
+  color: #ff9e8b;
+}
+#saveName {
+  display: block;
+  width: 100%;
+  margin: 7px 0;
+  height: 44px;
+}
+.at-home footer {
+  margin: clamp(12px, 2vh, 22px) 0 0;
+  padding: 18px 0;
+  border-top: 1px solid #232c3a;
+  min-height: 40px;
+}
+.settings .preview {
+  position: relative;
+  border: 0;
+  padding: 0;
+  display: block;
+  height: auto;
+  width: 100%;
+  max-width: min(100%, 39vh);
+  flex-shrink: 1;
+  min-height: 107px;
+  max-height: min(21vh, 217px);
+  background: #111923;
+}
+#preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.97;
+}
+#mapCaption,
+.editMap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  position: absolute;
+  padding: 5px 8px;
+  border-radius: 7px;
+  font-weight: 500;
+  font-size: 0.82rem;
+  background: #101725ed;
+  color: white;
+  bottom: 7px;
+  left: 7px;
+}
+.editMap {
+  top: 8px;
+  right: 7px;
+  bottom: auto;
+  left: auto;
+  background: #172235eb;
+  color: var(--acid);
+}
+.preview:hover .editMap {
+  background: var(--acid);
+  color: #172235;
+}
+.fieldUnit {
+  width: 97px;
+  border: 1px solid #384254;
+  border-radius: 9px;
+  background: #121822;
+  height: 35px;
+  overflow: hidden;
+}
+.fieldUnit input {
+  flex: 1;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  text-align: center;
+  padding: 0 4px;
+}
+.fieldUnit:focus-within {
+  border-color: var(--acid);
+}
+.fieldUnit span {
+  font-size: 0.89rem;
+  color: #a5b2c7;
+  padding-right: 10px;
+}
+.fieldUnit:has(input:disabled) {
+  opacity: 0.38;
+}
+.limitField {
+  gap: 10px;
+}
+.limitCheck {
+  gap: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.limitCheck input {
+  margin: 0;
+  width: 15px;
+  height: 15px;
+  accent-color: var(--acid);
+}
+#hp {
+  width: 97px;
+}
+#mapDialog {
+  width: min(990px, 94vw);
+}
+.mapBody {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px;
+}
+.styleOnly .mapBody {
+  display: block;
+}
+.styleOnly .mapBody > div:first-child {
+  display: none;
+}
+#mapDialog.styleOnly {
+  width: min(630px, 94vw);
+}
+.pickerTabs {
+  padding: 4px;
+  gap: 4px;
+  background: #111620;
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+.pickerTabs button {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  height: 34px;
+}
+.pickerTabs .active {
+  color: #fff;
+  background: #2e394b;
+}
+#mapCards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.mapTile {
+  height: auto;
+  display: block;
+  position: relative;
+  padding: 6px 6px 8px;
+  background: #151b25;
+  text-align: left;
+  border-radius: 12px;
+  min-width: 0;
+  overflow: hidden;
+}
+.mapTile canvas {
+  width: 100%;
+  border-radius: 7px;
+  margin: 0 0 6px;
+}
+.mapTile strong {
+  font-size: 0.88rem;
+  font-weight: 500;
+  margin-left: 5px;
+}
+.mapTile b {
+  position: absolute;
+  right: 7px;
+  bottom: 6px;
+  border-radius: 5px;
+  color: #b8c7d6;
+  background: #303d50;
+  line-height: 20px;
+  min-width: 21px;
+  font-size: 13px;
+  text-align: center;
+}
+.chosen {
+  border-color: var(--acid);
+  color: var(--acid);
+}
+.mapTile.chosen b {
+  color: #17200a;
+  background: var(--acid);
+}
+#mapDetail {
+  width: 100%;
+  border-radius: 12px;
+}
+.skinPane .paneltop {
+  margin-top: 10px;
+  margin-bottom: 20px;
+}
+#skinCards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  margin-top: 13px;
+}
+.swatch {
+  height: 46px;
+  padding: 0 6px;
+}
+.swatch i {
+  display: inline-block;
+  width: 23px;
+  height: 23px;
+  border-radius: 6px;
+}
+.mapBottom {
+  margin-top: 17px;
+  padding-top: 17px;
+  border-top: 1px solid var(--line);
+  gap: 12px;
+}
+#randomParams .row {
+  height: 56px;
+}
+#randomParams p {
+  margin-top: 15px;
+}
+#modActions {
+  flex-wrap: wrap;
+}
+.reportOptions select {
+  width: clamp(150px, 24vw, 195px);
+  flex: 1;
+}
+.reportOptions button {
+  height: 36px;
+  font-size: 0.91rem;
+  padding: 0 12px;
+}
+#time {
+  white-space: nowrap;
+}
+#homeHelp {
+  background: none;
+}
+@media (min-width: 1061px) {
+  #setup {
+    grid-template-columns: minmax(226px, 23fr) minmax(395px, 46fr) minmax(306px, 31fr);
+  }
+  .settings {
+    gap: 1px;
+  }
+  .settings .row {
+    min-height: 39px;
+  }
+  .settings .fair p {
+    font-size: 0.82rem;
+  }
+}
+@media (max-height: 810px) and (min-width: 1061px) {
+  .settings .paneltop {
+    min-height: 30px;
+    margin-bottom: 8px;
+  }
+  .settings .preview {
+    max-width: 257px;
+    max-height: 142px;
+    margin-bottom: 5px;
+  }
+  .settings .row {
+    min-height: 37px;
+  }
+  .settings .fair {
+    padding-top: 9px;
+    margin-top: 5px;
+  }
+  .settings #play {
+    min-height: 42px;
+    height: 45px;
+    margin-top: 10px;
+  }
+  .banner {
+    min-height: 202px;
+  }
+  .bannerCopy {
+    padding: 23px 35px;
+  }
+  #garage {
+    width: 49%;
+    right: 5%;
+  }
+  #saves {
+    gap: 13px;
+  }
+  .emptySave,
+  .saveCard {
+    height: 144px;
+  }
+  .openSave {
+    padding: 9px 14px;
+  }
+  .libraryHead {
+    margin: 21px 0 13px;
+  }
+  .at-home footer {
+    margin-top: 20px;
+  }
+  #mapDialog {
+    padding: 17px;
+  }
+  #mapDialog .paneltop {
+    margin-bottom: 8px;
+  }
+  #mapCards {
+    gap: 6px;
+  }
+  .mapTile canvas {
+    max-height: 86px;
+    object-fit: contain;
+  }
+  .mapBottom {
+    margin-top: 12px;
+    padding-top: 10px;
+  }
+}
+@media (max-width: 1290px) {
+  #sessionBar {
+    gap: 8px;
+  }
+  #sessionBar button {
+    padding: 0 7px;
+  }
+  #slotName {
+    max-width: 10vw;
+  }
+  #setupNav button,
+  #watchNav button {
+    padding: 0 6px;
+  }
+  #stageLabel,
+  .brand .divider {
+    display: none;
+  }
+  .at-home #stageLabel,
+  .at-home .divider {
+    display: block;
+  }
+}
+@media (max-width: 1170px) {
+  #saves {
+    grid-template-columns: repeat(auto-fit, minmax(184px, 1fr));
+  }
+  .controls {
+    gap: 5px;
+  }
+  .controls button {
+    padding: 0 8px;
+  }
+  #saveLabel {
+    display: none;
+  }
+}
+@media (max-width: 1060px) {
+  .at-home .shell {
+    width: 94vw;
+  }
+  .settings .preview {
+    grid-row: 2/7;
+    max-width: 100%;
+    max-height: 203px;
+  }
+  .settings .row {
+    min-height: 42px;
+  }
+  #saves {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #sessionBar {
+    order: 3;
+  }
+  #slotName {
+    display: none;
+  }
+  .bannerCopy {
+    max-width: 65%;
+    padding: 22px;
+  }
+  .heroActions button {
+    padding: 0 12px;
+  }
+  .brand {
+    gap: 7px;
+  }
+  nav button {
+    padding: 0 7px;
+  }
+  .brand h1 {
+    font-size: 1.3rem;
+  }
+}
+@media (max-width: 850px) {
+  #homeNav {
+    width: auto;
+  }
+  #homeNav button {
+    font-size: 0.83rem;
+  }
+  .mapBody {
+    grid-template-columns: 1fr;
+  }
+  .at-home #stageLabel,
+  .at-home .divider {
+    display: none;
+  }
+  #mapCards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  #sessionBar {
+    margin-left: auto;
+  }
+  #slotName,
+  #saveLabel {
+    display: inline-flex;
+    max-width: 135px;
+  }
+  nav:not(#homeNav) {
+    order: 4;
+  }
+  header {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 12px 0;
+    gap: 8px;
+  }
+  #garage {
+    width: 59%;
+    right: -7%;
+  }
+  #heroSubtitle {
+    font-size: 0.85rem;
+    max-width: 84%;
+  }
+  .heroActions button {
+    font-size: 0.87rem;
+  }
+  .at-home header {
+    height: auto;
+    margin-bottom: 6px;
+  }
+  .settings .preview {
+    min-height: 120px;
+  }
+  .limitField {
+    gap: 7px;
+  }
+}
+@media (max-width: 670px) {
+  #saves {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .bannerCopy {
+    max-width: 100%;
+    width: 100%;
+    padding: 20px;
+  }
+  .banner {
+    min-height: 220px;
+  }
+  #garage {
+    opacity: 0.51;
+    top: 37%;
+    right: -10%;
+    width: 69%;
+  }
+  #heroTitle {
+    font-size: 24px;
+    max-width: 80%;
+  }
+  #heroSubtitle {
+    max-width: 70%;
+    color: #d4e2ec;
+  }
+  .heroActions button {
+    height: 39px;
+  }
+  .emptySave,
+  .saveCard {
+    height: 138px;
+  }
+  .openSave {
+    padding: 10px;
+  }
+  .slotBottom {
+    font-size: 11px;
+  }
+  .slotBottom time {
+    font-size: 10px;
+  }
+  .openSave strong {
+    font-size: 15px;
+  }
+  .slotTop {
+    gap: 4px;
+  }
+  .slotTop span {
+    font-size: 10px;
+  }
+  #storageType {
+    font-size: 11px;
+    max-width: 44%;
+  }
+  .libraryHead h2 {
+    font-size: 17px;
+  }
+  .libraryHead > div {
+    gap: 6px;
+  }
+  #homeNav {
+    gap: 0;
+  }
+  #homeNav button {
+    padding: 0 5px;
+    font-size: 11px;
+  }
+  #slotName {
+    display: none;
+  }
+  #mapDialog {
+    padding: 14px;
+  }
+  #mapCards {
+    grid-template-columns: 1fr 1fr;
+  }
+  .mapTile canvas {
+    max-height: 72px;
+    object-fit: contain;
+  }
+  .mapBottom {
+    position: sticky;
+    bottom: -14px;
+    background: var(--card);
+    padding: 9px 0;
+  }
+  .mapBottom p {
+    font-size: 11px;
+  }
+  .saveActions {
+    grid-template-columns: 1fr;
+  }
+  .limitField {
+    gap: 13px;
+  }
+  .controls #judge {
+    font-size: 12px;
+  }
+  .controls {
+    justify-content: center;
+  }
+  .brand h1 {
+    font-size: 1.16rem;
+  }
+  .at-home .brand svg {
+    width: 30px;
+  }
+  .settings .preview {
+    align-self: center;
+    max-width: 300px;
+  }
+  .settings #play {
+    margin-top: 10px;
+  }
+}

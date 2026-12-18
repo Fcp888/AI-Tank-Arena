@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AI 坦克乱斗 · 存档大厅</title>
+    <style>
+      @@CSS@@
+    </style>
+  </head>
+  <body class="at-home">
+    <div class="shell">
+      <header>
+        <div class="brand">
+          <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">
+            <rect x="2" y="2" width="44" height="44" rx="12" fill="var(--acid)" />
+            <g transform="translate(23 25) rotate(38)" fill="#111720">
+              <rect x="-14" y="-12" width="6.5" height="25" rx="2.5" />
+              <rect x="7.5" y="-12" width="6.5" height="25" rx="2.5" />
+              <rect x="-9" y="-9" width="18" height="19" rx="2" />
+              <circle r="7" fill="var(--acid)" />
+              <circle r="5" />
+              <path d="M-2.4 -18h4.8v16h-4.8z" />
+            </g>
+          </svg>
+          <h1>AI 坦克乱斗</h1>
+          <span class="divider"></span><span id="stageLabel">存档大厅</span>
+        </div>
+        <div id="sessionBar" hidden>
+          <span id="slotName"></span><button class="link" id="saveLabel" title="立即保存">已自动保存</button>
+          <button id="homeBtn" data-icon="grid" title="保存本局并切换存档">切换存档</button>
+        </div>
+        <nav id="homeNav">
+          <button id="homeHelp" data-icon="help">使用指南</button>
+          <button id="importSave" data-icon="upload">导入存档</button>
+          <input type="file" accept=".json,.arena" id="archiveInput" hidden />
+        </nav>
+        <nav id="editNav" hidden>
+          <button id="editHistory" data-icon="code">历局策略</button
+          ><button id="editLog" data-icon="copy">复制全场战报</button
+          ><button id="cancelEdit" data-icon="back">取消修改</button>
+        </nav>
+        <nav id="setupNav" hidden>
+          <button id="how" data-icon="help">使用指南</button>
+          <button id="import" data-icon="upload">导入阵容</button>
+          <button id="export" data-icon="download">导出阵容</button>
+          <input type="file" accept=".json" id="teamFile" hidden />
+        </nav>
+        <nav id="watchNav" hidden>
+          <button id="track" data-icon="sound" title="切换游戏音效">静音</button>
+          <button id="screen" data-icon="expand">全屏</button>
+          <button id="themeLive" data-icon="palette">换肤</button>
+        </nav>
+      </header>
+      <main id="home">
+        <section class="banner">
+          <canvas id="garage" aria-hidden="true" width="1400" height="640"></canvas>
+          <div class="bannerCopy">
+            <div class="kicker" id="heroCaption">AI TANK ARENA</div>
+            <h2 id="heroTitle">准备开赛</h2>
+            <p id="heroSubtitle">正在读取本机存档…</p>
+            <div class="heroActions">
+              <button id="primaryAction" class="primary" disabled>载入中</button
+              ><button id="secondaryAction" hidden>开始新战局</button>
+            </div>
+          </div>
+        </section>
+        <div class="libraryHead">
+          <div>
+            <h2>我的存档</h2>
+            <span id="capacity"></span>
+          </div>
+          <span id="storageType"></span>
+        </div>
+        <section id="saves" aria-label="战局存档"></section>
+      </main>
+      <main id="setup" hidden>
+        <section class="panel roster">
+          <div class="paneltop">
+            <h2>参赛坦克</h2>
+            <div class="stepper">
+              <button id="minus" aria-label="减少坦克" data-icon="minus"></button
+              ><input id="count" aria-label="参赛数量" type="number" min="2" max="32" value="4" /><button
+                id="plus"
+                aria-label="增加坦克"
+                data-icon="plus"
+              ></button>
+            </div>
+          </div>
+          <div id="roster"></div>
+          <button id="add" class="add" data-icon="plus">添加坦克</button>
+          <div class="rosterFoot"><span id="saved"></span><small>可选 2–32 辆</small></div>
+        </section>
+        <section class="panel editor">
+          <div class="identity">
+            <canvas id="avatar" width="150" height="150"></canvas>
+            <div>
+              <label for="name">选手名称</label>
+              <div class="nameWrap">
+                <input id="name" maxlength="24" placeholder="填写模型名称" /><i data-icon="pencil"></i>
+              </div>
+            </div>
+            <span id="number"></span>
+          </div>
+          <div class="step1">
+            <div>
+              <h3><b>1</b>把提示词发给模型</h3>
+              <p>每个模型用同一份规则，只写自己的决策函数。</p>
+            </div>
+            <button id="copy" data-icon="copy">复制提示词</button>
+          </div>
+          <div class="line"></div>
+          <div class="step2">
+            <h3><b>2</b>粘贴模型的回复</h3>
+            <button id="showExample" class="link">查看示例</button>
+          </div>
+          <div class="codeBox">
+            <div class="toolbar">
+              <span><i data-icon="code"></i>JavaScript</span>
+              <span
+                ><button class="link" id="fileOpen" data-icon="folder">打开文件</button>
+                <button class="link" id="clear" data-icon="erase">清空</button></span
+              >
+              <input id="codeFile" type="file" accept=".js,.txt,.md" hidden />
+            </div>
+            <textarea
+              id="code"
+              spellcheck="false"
+              autocomplete="off"
+              autocorrect="off"
+              aria-label="选手策略代码"
+              placeholder="在这里按 Ctrl + V 粘贴完整回复&#10;页面会自动提取代码并试跑。&#10;&#10;// 留空会使用示例策略，方便先看一场比赛。"
+            ></textarea>
+          </div>
+          <div id="feedback" role="status"></div>
+          <div class="editorFoot">
+            <button id="check" data-icon="check">检查代码</button
+            ><button id="next">下一辆 <i data-icon="arrow"></i></button>
+          </div>
+        </section>
+        <section class="panel settings">
+          <div class="paneltop">
+            <h2>比赛设置</h2>
+            <span id="total"></span>
+          </div>
+          <button class="preview" id="chooseMap" title="选择地图与外观">
+            <canvas id="preview" width="900" height="500" aria-label="下一局地图预览"></canvas>
+            <span id="mapCaption"></span><span class="editMap" data-icon="palette">地图与外观</span>
+          </button>
+          <div class="row">
+            <label for="rounds">比赛局数</label>
+            <div class="fieldUnit">
+              <input type="number" id="rounds" required value="16" min="1" step="1" /><span>局</span>
+            </div>
+          </div>
+          <div class="row">
+            <label for="seconds">单局时长</label>
+            <div class="limitField">
+              <label class="limitCheck"><input type="checkbox" id="unlimited" />不限时</label>
+              <div class="fieldUnit">
+                <input type="number" id="seconds" required value="180" min="1" step="1" /><span>秒</span>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <label for="hp">初始耐久</label
+            ><select id="hp">
+              <option value="1">一击淘汰</option>
+              <option value="2">2 格</option>
+              <option value="3">3 格</option>
+              <option value="4" selected>4 格</option>
+              <option value="6">6 格</option>
+              <option value="8">8 格</option>
+            </select>
+          </div>
+          <div class="row">
+            <label for="items">随机道具</label
+            ><label class="toggle"><input type="checkbox" id="items" checked /><span></span></label>
+          </div>
+          <div class="row">
+            <label for="review">每局后暂停复盘</label
+            ><label class="toggle"><input type="checkbox" id="review" checked /><span></span></label>
+          </div>
+          <div class="fair">
+            <h4><i data-icon="scale"></i>出生点轮换</h4>
+            <p id="format"></p>
+          </div>
+          <button id="play" class="primary" data-icon="play">开始比赛</button>
+        </section>
+      </main>
+      <main id="watch" hidden>
+        <section class="arena panel">
+          <div class="hud">
+            <div>
+              <span id="live"></span>
+              <h2 id="round"></h2>
+            </div>
+            <div class="status"><span id="alive"></span><strong id="time"></strong></div>
+          </div>
+          <div id="field">
+            <canvas id="board" aria-label="比赛实况"></canvas>
+            <div id="curtain" hidden><div id="result"></div></div>
+          </div>
+          <div class="controls">
+            <button id="pause" class="primary"></button>
+            <div id="rates" aria-label="播放速度">
+              <button data-v="0.5">0.5×</button><button data-v="1" class="active">1×</button
+              ><button data-v="2">2×</button><button data-v="3">3×</button>
+            </div>
+            <button id="replay" data-icon="replay">重播本局</button>
+            <button id="judge" title="结束本局并记为平局">判和</button>
+            <button id="scoreFile" data-icon="pulse">历局战报</button>
+          </div>
+        </section>
+        <aside>
+          <section class="panel ranking">
+            <div class="paneltop">
+              <h2><i data-icon="cup"></i>排行榜</h2>
+              <small>胜局优先</small>
+            </div>
+            <div class="scoreLine cap"><span>排名</span><span>选手</span><span>胜局</span><span>淘汰</span></div>
+            <div id="ranks"></div>
+          </section>
+          <section class="panel log">
+            <h2><i data-icon="pulse"></i>本局动态</h2>
+            <div id="log"></div>
+          </section>
+        </aside>
+      </main>
+      <footer><span id="footL"></span><span id="footR"></span></footer>
+    </div>
+    <div id="toast" role="status" hidden></div>
+    <dialog id="mapDialog">
+      <div class="paneltop">
+        <h2>地图与外观</h2>
+        <button id="closeMap" class="link" data-icon="x" aria-label="关闭"></button>
+      </div>
+      <div class="mapBody">
+        <div>
+          <div class="pickerTabs" id="mapTabs">
+            <button id="fixedMode">自选地图</button><button id="randomMode">随机迷宫</button>
+          </div>
+          <div id="mapCards"></div>
+          <div id="randomParams" hidden>
+            <div class="row">
+              <label for="seed">地图种子</label>
+              <div class="seedWrap">
+                <input id="seed" type="number" value="2026" min="1" max="99999999" /><button
+                  data-icon="shuffle"
+                  id="shuffle"
+                  title="更换地图"
+                  aria-label="随机地图种子"
+                ></button>
+              </div>
+            </div>
+            <div class="row">
+              <label for="maps">轮换地图数</label
+              ><select id="maps">
+                <option value="1">1 张</option>
+                <option value="2">2 张</option>
+                <option value="4" selected>4 张</option>
+                <option value="8">8 张</option>
+                <option value="16">16 张</option>
+              </select>
+            </div>
+            <p>相同种子会产生相同的迷宫。一轮内按序切换，再轮换出生点。</p>
+          </div>
+        </div>
+        <div class="skinPane">
+          <canvas id="mapDetail" width="1080" height="600"></canvas>
+          <div class="paneltop">
+            <h3 id="detailName"></h3>
+            <small id="detailInfo"></small>
+          </div>
+          <h4>场地皮肤</h4>
+          <div id="skinCards"></div>
+        </div>
+      </div>
+      <div class="mapBottom">
+        <p id="mapHint"></p>
+        <button class="primary" id="useMap">应用选择</button>
+      </div>
+    </dialog>
+    <dialog id="modal">
+      <div class="paneltop">
+        <h2 id="modTitle"></h2>
+        <button id="close" aria-label="关闭" data-icon="x"></button>
+      </div>
+      <div id="modContent"></div>
+      <div id="modActions"></div>
+    </dialog>
+    <script type="text/plain" id="prompt">
+      @@PROMPT@@
+    </script>
+    <script>
+      @@JS@@
+    </script>
+  </body>
+</html>

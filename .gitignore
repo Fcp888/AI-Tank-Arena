@@ -1,0 +1,30 @@
+# Build products and dependency cache
+/.cache/
+/dist/
+/AI 坦克乱斗.html
+*.wixpdb
+*.obj
+*.exe
+*.msi
+*.zip
+
+# Test profiles, local data and editor state
+/check/out/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.log
+*.sqlite*
+*.db
+*.db-*
+*.arena
+*.json
+*.mp4
+*.webm
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

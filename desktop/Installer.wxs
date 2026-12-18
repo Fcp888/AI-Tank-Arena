@@ -1,0 +1,32 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="AI 坦克乱斗" Manufacturer="Fcp888" Scope="perUser" Version="1.0.0"
+           Language="2052" Codepage="936" UpgradeCode="5F2A3D45-F561-432A-AED0-75CF308C0C23">
+    <SummaryInformation Description="AI Tank Arena" Codepage="936" />
+    <MajorUpgrade DowngradeErrorMessage="已经安装了更新的 AI 坦克乱斗。" />
+    <MediaTemplate EmbedCab="yes" />
+    <Icon Id="ProductIcon" SourceFile="$(var.Output)\arena.ico" />
+    <Property Id="ARPPRODUCTICON" Value="ProductIcon" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/Fcp888/AI-Tank-Arena" />
+    <StandardDirectory Id="ProgramMenuFolder"/>
+    <StandardDirectory Id="DesktopFolder"/>
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="UserPrograms" Name="Programs">
+        <Directory Id="INSTALLDIR" Name="AI Tank Arena">
+          <Component Id="Arena" Guid="9CED8DDC-5FBB-49BB-8428-8A6E6FA85FFA">
+            <File Source="$(var.Output)\AI-Tank-Arena.exe" Id="Game"/>
+            <File Source="$(var.Output)\THIRD-PARTY-NOTICES.txt" Id="Notices"/>
+            <File Source="$(var.Source)\LICENSE" Id="License"/>
+            <File Source="$(var.Source)\先看这里.txt" Id="Manual"/>
+            <RegistryValue Root="HKCU" Key="Software\Fcp888\AI-Tank-Arena" Name="InstallPath" Type="string" Value="[INSTALLDIR]" KeyPath="yes"/>
+            <Shortcut Id="StartShortcut" Directory="ProgramMenuFolder" Name="AI 坦克乱斗" Target="[#Game]" WorkingDirectory="INSTALLDIR" />
+            <Shortcut Id="DesktopShortcut" Directory="DesktopFolder" Name="AI 坦克乱斗" Target="[#Game]" WorkingDirectory="INSTALLDIR" />
+            <RemoveFolder Id="ProductRoot" Directory="INSTALLDIR" On="uninstall"/>
+          </Component>
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+    <Feature Id="GameFeature" Title="AI 坦克乱斗" Level="1">
+      <ComponentRef Id="Arena"/>
+    </Feature>
+  </Package>
+</Wix>

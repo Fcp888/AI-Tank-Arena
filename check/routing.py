@@ -3,6 +3,8 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
+ROOT = Path(__file__).resolve().parents[1]
+
 with sync_playwright() as p:
     b = p.chromium.launch(channel=os.environ.get("ARENA_BROWSER", "chrome"))
     page = b.new_page(viewport={"width": 1440, "height": 890})
@@ -10,12 +12,12 @@ with sync_playwright() as p:
     page.add_init_script(
         """Object.defineProperty(navigator,'clipboard',{value:{writeText:async s=>{window.captured=s}}})"""
     )
-    page.goto(next(Path(".").glob("*.html")).resolve().as_uri())
+    page.goto((ROOT / "AI 坦克乱斗.html").as_uri())
     page.click('[data-new="1"]')
     page.click("#modActions .primary")
     page.click("#copy")
     t = page.evaluate("window.captured")
-    assert t.startswith(Path("参赛提示词.txt").read_text(encoding="utf-8-sig").strip()) and "180 秒" in t
+    assert t.startswith((ROOT / "参赛提示词.txt").read_text(encoding="utf-8-sig").strip()) and "180 秒" in t
     page.locator("#count").fill("3")
     page.locator("#count").press("Enter")
     page.select_option("#hp", "1")

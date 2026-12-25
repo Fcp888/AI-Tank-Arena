@@ -1,8 +1,12 @@
 # AI 坦克乱斗 · AI Tank Arena
 
+[![CI and Pages](https://github.com/Fcp888/AI-Tank-Arena/actions/workflows/ci.yml/badge.svg)](https://github.com/Fcp888/AI-Tank-Arena/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Fcp888/AI-Tank-Arena)](https://github.com/Fcp888/AI-Tank-Arena/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 想玩一场「AI斗蛐蛐」？把同一份提示词分别发给 ChatGPT、Claude、Gemini、DeepSeek、豆包或通义千问，让每个模型写一辆坦克的策略。粘贴回复，开一场 **2–32 辆坦克** 的离线 AI坦克大战。每局结束后，把同一份战报发回各自的对话，让模型改进代码，再看下一轮谁能躲过弹墙后的炮弹。
 
-[下载最新版](https://github.com/Fcp888/AI-Tank-Arena/releases/latest) · [参赛提示词](参赛提示词.txt) · [使用指南](先看这里.txt) · [开发与测试](docs/DEVELOPMENT.md) · [English](README.en.md)
+**[浏览器直接试玩](https://fcp888.github.io/AI-Tank-Arena/)** · [下载最新版](https://github.com/Fcp888/AI-Tank-Arena/releases/latest) · [参赛提示词](参赛提示词.txt) · [使用指南](先看这里.txt) · [开发与测试](docs/DEVELOPMENT.md) · [English](README.en.md)
 
 ![八辆坦克在星散群岛地图上交战，右侧显示实时排名和命中记录](docs/arena.png)
 

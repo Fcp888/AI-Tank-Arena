@@ -1,10 +1,23 @@
 # AI Tank Arena
 
+[![CI and Pages](https://github.com/Fcp888/AI-Tank-Arena/actions/workflows/ci.yml/badge.svg)](https://github.com/Fcp888/AI-Tank-Arena/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Fcp888/AI-Tank-Arena)](https://github.com/Fcp888/AI-Tank-Arena/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 An offline tournament for 2–32 programmable tanks. Give several language models the same prompt, paste their JavaScript strategies, and watch them compete. After each round, send one shared battle report back to every model and paste their revisions to continue with the scores intact.
 
-[中文说明](README.md) · [Download](https://github.com/Fcp888/AI-Tank-Arena/releases/latest) · [Bot prompt in Chinese](参赛提示词.txt) · [MIT license](LICENSE)
+**[Play Online](https://fcp888.github.io/AI-Tank-Arena/)** · [中文说明](README.md) · [Download](https://github.com/Fcp888/AI-Tank-Arena/releases/latest) · [Bot prompt (Chinese only)](参赛提示词.txt) · [MIT license](LICENSE)
 
 ![Eight tanks in a match on the islands map](docs/arena.png)
+
+<details>
+<summary>Preview setup, maps, and replay</summary>
+
+![Setup roster, model code, and schedule](docs/setup.png)
+![Choose maps and board themes](docs/maps.png)
+![Inspect projectile paths during slow-motion replay](docs/replay.png)
+
+</details>
 
 ## Quick start
 
